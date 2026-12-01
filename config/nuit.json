@@ -1,0 +1,72 @@
+{
+  "_note": "Valeurs de la nuit. recompense et ppo : vérifiées par tests/acceptance/test_garde.py (beta, lr et entropie ajustables selon les règles). Les champs null sont remplis en T2.",
+  "recompense": {
+    "alpha": 1.0,
+    "beta": 0.1,
+    "gamma": 2.0,
+    "delta_K": 5.0,
+    "tau_K": 2.0,
+    "exposant_tps": 1.5,
+    "err_normalise_par_n": true,
+    "seuil_normalise_par_n": false
+  },
+  "ppo": {
+    "B": 16,
+    "G": 8,
+    "epochs": 4,
+    "minibatch": 32,
+    "clip": 0.2,
+    "lr": 0.0003,
+    "entropie": 0.1,
+    "grad_clip": 0.5
+  },
+  "n_range": [
+    3,
+    6
+  ],
+  "graines": {
+    "entrainement": [
+      0,
+      2000
+    ],
+    "calibration": [
+      500000,
+      500030
+    ],
+    "test": [
+      600000,
+      600100
+    ]
+  },
+  "K": 5,
+  "budget": {
+    "n_assemblages_entrainement": 2000,
+    "iterations": 5000,
+    "minutes_entrainement": 150,
+    "jeu": "fixe",
+    "processus": 5
+  },
+  "n_range_calibration": [
+    3,
+    4
+  ],
+  "n_max_exhaustif": 6,
+  "politique": {
+    "cachee": 64,
+    "activation": "ReLU (couches internes), tanh (sortie de upd_k)"
+  },
+  "changements_hyperparametres": [
+    {
+      "quand": "avant l'entraînement (test de fumée, 01:40)",
+      "entropie": [
+        0.01,
+        0.1
+      ],
+      "lr": [
+        0.0003,
+        0.0003
+      ],
+      "raison": "effondrement de l'entropie (§4.4) : entropie par plaque 1,10 -> 0,011 en 42 itérations avec 0,01 ; même effondrement (< 0,02 en 40 itérations) avec 0,05 et 0,1 quand le bonus était moyenné par plaque ; avec l'entropie de la loi jointe et 0,1 : entropie 0,41 à 0,58 sur 80 itérations"
+    }
+  ]
+}

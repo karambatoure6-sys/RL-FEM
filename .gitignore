@@ -20,3 +20,8 @@ wheels/
 Thumbs.db
 .vscode/
 .idea/
+
+# Nuit PPO-GNN : état du plan et caches recréés par les scripts
+.nuit/
+results/cache/
+results/train.pid

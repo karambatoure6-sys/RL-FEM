@@ -13,9 +13,11 @@ Coordonnées entières pour que les bords en contact coïncident exactement
 (sinon `fragment` de Gmsh ne recolle pas les plaques).
 """
 
+from dataclasses import dataclass, replace
+
 import numpy as np
 
-from assembly import Assembly, Plate
+from assembly import LENGTH_UNIT, Assembly, Plate
 
 Rect = tuple[int, int, int, int]  # (x, y, w, h)
 
@@ -29,13 +31,45 @@ MIN_CONTACT = 5       # longueur minimale d'un contact entre deux plaques
 MAX_TRIES_PER_PLATE = 100   # essais pour placer une plaque avant d'abandonner
 MAX_RESTARTS = 1000         # nombre de redémarrages avant de lever une erreur
 
-# Plages des propriétés physiques (PROVISOIRES : à calibrer quand le solveur tournera)
-K_RANGE = (0.2, 400.0)        # conductivité, tirée en log-uniforme (plastique -> cuivre)
-E_RANGE = (1.0, 5.0)          # épaisseur
-Q_RANGE = (1.0, 10.0)         # puissance surfacique de la source
-H_RANGE = (5.0, 50.0)         # coefficient de convection
-T_INF_RANGE = (15.0, 35.0)    # température de l'air
-DT_CRIT_RANGE = (20.0, 80.0)  # T_crit = T_inf + un écart tiré dans cette plage
+@dataclass
+class Material:
+    """Un matériau du catalogue : k est tiré uniformément dans k_range."""
+
+    name: str
+    k_range: tuple[float, float]  # conductivité [W/(m·K)]
+    p: float                      # probabilité d'être tiré pour une plaque
+    e_range: tuple[float, float] | None = None  # épaisseur propre [mm] (None : E_RANGE)
+
+
+# Probabilités réglées avec plots/generator_diagnostic.py (voir docs/reglage_generateur.md) :
+# isolants 12 %, conducteurs moyens 46 %, très bons conducteurs 42 %.
+MATERIALS = [
+    # Isolants : la chaleur s'y éteint en quelques mm
+    Material("ABS", (0.17, 0.21), 0.03),
+    Material("polycarbonate", (0.19, 0.22), 0.03),
+    Material("nylon PA6", (0.24, 0.30), 0.02),
+    Material("PEEK", (0.25, 0.29), 0.01),
+    Material("FR-4 nu", (0.25, 0.35), 0.03, e_range=(0.8, 2.4)),
+    # Conducteurs moyens : la chaleur porte sur quelques cm (gradients dans la plaque)
+    Material("PCB cuivré", (15.0, 30.0), 0.20, e_range=(0.8, 2.4)),  # k dans le plan
+    Material("acier inox", (14.0, 17.0), 0.14),
+    Material("acier carbone", (43.0, 54.0), 0.12),
+    # Très bons conducteurs : plaque presque uniforme, transporte la chaleur loin
+    Material("laiton", (105.0, 125.0), 0.08),
+    Material("alliage alu", (130.0, 170.0), 0.22),
+    Material("aluminium pur", (220.0, 237.0), 0.05),
+    Material("cuivre", (380.0, 400.0), 0.07),
+]
+assert abs(sum(m.p for m in MATERIALS) - 1.0) < 1e-9
+
+INSULATOR_K = 1.0  # sous ce k [W/(m·K)], un matériau est un isolant ; la source n'en est jamais un
+
+# Plages des autres propriétés physiques
+E_RANGE = (1.0, 5.0)          # épaisseur par défaut [mm]
+POWER_RANGE = (0.2, 5.0)      # puissance totale de la source [W] (q = P / aire)
+H_RANGE = (5.0, 50.0)         # coefficient de convection [W/(m²·K)]
+T_INF_RANGE = (15.0, 35.0)    # température de l'air [°C]
+DT_CRIT_RANGE = (15.0, 60.0)  # T_crit = T_inf + un écart tiré dans cette plage [°C]
 
 
 # Tests géométriques entre deux rectangles
@@ -145,10 +179,25 @@ def generate_geometry(n_range: tuple[int, int], rng: np.random.Generator) -> lis
     raise RuntimeError(f"Impossible de placer {n} plaques après {MAX_RESTARTS} essais.")
 
 
+def draw_material(rng: np.random.Generator, conductive: bool = False) -> tuple[str, float, float]:
+    """Tire un matériau du catalogue, puis sa conductivité k et son épaisseur e [mm].
+
+    conductive : si vrai, on exclut les isolants (k < INSULATOR_K) et on
+                 renormalise les probabilités des autres. Sert pour la source.
+    """
+    mats = [m for m in MATERIALS if not conductive or m.k_range[0] >= INSULATOR_K]
+    p = np.array([m.p for m in mats])
+    mat = mats[rng.choice(len(mats), p=p / p.sum())]
+    k = float(rng.uniform(*mat.k_range))
+    e = float(rng.uniform(*(mat.e_range or E_RANGE)))
+    return mat.name, k, e
+
+
 def generate_assembly(n_range: tuple[int, int], seed: int) -> Assembly:
     """Génère un assemblage complet : géométrie + propriétés physiques aléatoires.
 
-    Une seule plaque, tirée au hasard, porte la source (q > 0).
+    Une seule plaque, tirée au hasard, porte la source (q > 0) ; elle n'est
+    jamais en matériau isolant (un composant est posé sur un PCB ou sur du métal).
     La même graine redonne exactement le même assemblage.
     """
     rng = np.random.default_rng(seed)
@@ -157,10 +206,10 @@ def generate_assembly(n_range: tuple[int, int], seed: int) -> Assembly:
 
     plates = []
     for i, (x, y, w, h) in enumerate(rects):
-        k = float(np.exp(rng.uniform(np.log(K_RANGE[0]), np.log(K_RANGE[1]))))
-        e = float(rng.uniform(*E_RANGE))
-        q = float(rng.uniform(*Q_RANGE)) if i == source else 0.0
-        plates.append(Plate(x=x, y=y, width=w, height=h, k=k, e=e, q=q))
+        name, k, e = draw_material(rng, conductive=(i == source))
+        area = w * h * LENGTH_UNIT**2
+        q = float(rng.uniform(*POWER_RANGE)) / area if i == source else 0.0
+        plates.append(Plate(x=x, y=y, width=w, height=h, k=k, e=e, q=q, material=name))
 
     T_inf = float(rng.uniform(*T_INF_RANGE))
     return Assembly(
@@ -170,6 +219,21 @@ def generate_assembly(n_range: tuple[int, int], seed: int) -> Assembly:
         T_crit=T_inf + float(rng.uniform(*DT_CRIT_RANGE)),
         seed=seed,
     )
+
+
+def redraw_materials(assembly: Assembly, seed: int) -> Assembly:
+    """Même assemblage (géométrie, source, h, T_inf, T_crit), nouveaux matériaux.
+
+    Chaque plaque reçoit un nouveau matériau, donc une nouvelle conductivité et
+    une nouvelle épaisseur. La puissance de la source reste la même, et la
+    source reste en matériau non isolant.
+    """
+    rng = np.random.default_rng(seed)
+    plates = []
+    for p in assembly.plates:
+        name, k, e = draw_material(rng, conductive=(p.q > 0))
+        plates.append(replace(p, k=k, e=e, material=name))
+    return replace(assembly, plates=plates)
 
 
 # Affichage

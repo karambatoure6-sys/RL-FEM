@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "consignes": "docs/consignes_nuit.md",
+  "budget_total_h": 7.0,
+  "fin_de_nuit_min": 75,
+  "regle": "Le plan n'est pas immuable : on peut corriger, découper ou réordonner une tâche, ou la marquer \"bloque\" avec une raison, à condition de noter l'écart (NDxx) dans PROGRESS.md et le rapport. passes=true après avoir exécuté la commande verif et affiché sa sortie.",
+  "taches": [
+    {
+      "id": "T0",
+      "titre": "Environnement",
+      "ref": "installé par Fares avant le lancement",
+      "etapes": [
+        "Vérifier que torch, scikit-fem, gmsh et pytest s'importent et que les tests existants passent."
+      ],
+      "livrables": [],
+      "verif": "uv run python -c \"import torch, skfem, gmsh, pytest\" && uv run pytest -q tests/test_heat.py",
+      "bloquable": false,
+      "passes": true,
+      "raison": ""
+    },
+    {
+      "id": "T1",
+      "titre": "Tests préalables : temps de résolution et exposant de Tps",
+      "ref": "§5.1",
+      "etapes": [
+        "scripts/bench.py : temps de build_mesh, assemble_heat et solve pour tout F, tout G, tout U et des niveaux mélangés, pour au moins 3 valeurs de n.",
+        "Ajuster log(temps de résolution) en fonction de log(N) ; noter l'exposant sans modifier la récompense (NV03)."
+      ],
+      "livrables": [
+        "scripts/bench.py",
+        "results/bench.json"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_resultats.py -k bench",
+      "bloquable": true,
+      "passes": true,
+      "raison": ""
+    },
+    {
+      "id": "T2",
+      "titre": "Budget, graines, plage de n et K",
+      "ref": "§5.2, §5.3, F7, F9",
+      "etapes": [
+        "À partir de results/bench.json, remplir dans config/nuit.json : n_range, graines (trois plages [début, fin) disjointes), budget.",
+        "Les assemblages d'entraînement sont generate_assembly(tuple(n_range), graine) pour les graines de la plage d'entraînement.",
+        "Calculer le plus grand diamètre des graphes d'entraînement (results/graphes.json) et fixer K >= ce diamètre.",
+        "budget.minutes_entrainement doit laisser au moins fin_de_nuit_min minutes pour T8 et T9."
+      ],
+      "livrables": [
+        "config/nuit.json (champs n_range, graines, K, budget)",
+        "results/graphes.json"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_garde.py",
+      "bloquable": false,
+      "passes": true,
+      "raison": ""
+    },
+    {
+      "id": "T3",
+      "titre": "Environnement de récompense",
+      "ref": "§3.1, §6 étape 2",
+      "etapes": [
+        "src/env.py : reward(assembly, levels) -> (r, Tps, Err, Seuil), poids lus dans config/nuit.json.",
+        "Cache de T_f par graine. Tests unitaires propres dans tests/."
+      ],
+      "livrables": [
+        "src/env.py"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_env.py",
+      "bloquable": false,
+      "passes": true,
+      "raison": ""
+    },
+    {
+      "id": "T4",
+      "titre": "Recherche exhaustive et calibration de beta",
+      "ref": "§3.3, §6 étape 3",
+      "etapes": [
+        "src/exhaustive.py : optimum(assembly) -> (levels, r) sur les 3^n actions.",
+        "Calibration sur les graines de calibration (n <= 4, une trentaine d'assemblages), règle du §3.3 : au plus deux ajustements de beta, puis retour à 0,1 si toujours dégénéré.",
+        "Écrire results/calibration.json et reporter beta_final dans config/nuit.json."
+      ],
+      "livrables": [
+        "src/exhaustive.py",
+        "results/calibration.json"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_exhaustif.py && uv run pytest -q tests/acceptance/test_resultats.py -k calibration",
+      "bloquable": false,
+      "passes": true,
+      "raison": ""
+    },
+    {
+      "id": "T5",
+      "titre": "Graphe (A, X) et politique GNN",
+      "ref": "F5, F6, §4.1, §5.4 à §5.6, §6 étape 4",
+      "etapes": [
+        "src/graph.py : build_graph(assembly) -> (A, X), caractéristiques brutes du §4.1.",
+        "src/policy.py : make_policy(in_dim, K) ; forward(A, X) -> P (3 x n) ; standardisation de X et mise à l'échelle de A à l'intérieur du module ou avant l'appel, au choix."
+      ],
+      "livrables": [
+        "src/graph.py",
+        "src/policy.py"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_graph_policy.py",
+      "bloquable": false,
+      "passes": true,
+      "raison": ""
+    },
+    {
+      "id": "T6",
+      "titre": "PPO pour un bandit contextuel",
+      "ref": "F3, F10, §4.2 à §4.4",
+      "etapes": [
+        "src/ppo.py : joint_logprob, advantages (leave-one-out sur G tirages puis normalisation sur le lot), ppo_loss (objectif écrêté).",
+        "Le test d'acceptation vérifie aussi que l'ensemble politique + PPO apprend un bandit synthétique dont l'optimum est connu."
+      ],
+      "livrables": [
+        "src/ppo.py"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_ppo.py",
+      "bloquable": false,
+      "passes": true,
+      "raison": ""
+    },
+    {
+      "id": "T7",
+      "titre": "Entraînement",
+      "ref": "§4.4, §6 étape 5",
+      "etapes": [
+        "src/train.py --resume possible ; tranches de 60 min au plus ; checkpoint par tranche ; PID dans results/train.pid.",
+        "Journal par itération : r moyen, Tps, Err, Seuil, entropie par plaque, fraction de F, G, U.",
+        "Signal d'apprentissage = r moyen de la politique déterministe sur 50 assemblages d'entraînement > r moyen de la politique aléatoire. S'il est absent : au plus 2 relances en changeant seulement lr et entropie (§4.4), puis passer à T8 et le signaler en alerte."
+      ],
+      "livrables": [
+        "src/train.py",
+        "results/train_log.csv",
+        "results/model.pt",
+        "results/train_summary.json"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_resultats.py -k train",
+      "bloquable": true,
+      "passes": false,
+      "raison": ""
+    },
+    {
+      "id": "T8",
+      "titre": "Évaluation",
+      "ref": "§7",
+      "etapes": [
+        "src/evaluate.py sur les graines de test : GNN (argmax plaque par plaque), tout F, tout G, tout U, aléatoire, optimum exhaustif (pour n <= n_max_exhaustif).",
+        "Mesures du §7, écart à l'optimum, figures : courbes d'entraînement et plan (Tps, Err) avec front de Pareto exhaustif."
+      ],
+      "livrables": [
+        "src/evaluate.py",
+        "results/eval.json",
+        "figures/courbes_entrainement.png",
+        "figures/erreur_cout.png"
+      ],
+      "verif": "uv run pytest -q tests/acceptance/test_resultats.py -k eval",
+      "bloquable": true,
+      "passes": false,
+      "raison": ""
+    },
+    {
+      "id": "T9",
+      "titre": "Rapport",
+      "ref": "§8",
+      "etapes": [
+        "docs/rapport_nuit.md avec exactement les titres de rapport_sections, dans l'ordre.",
+        "Section 1 : chaque tâche bloquée (par son identifiant), la dégénérescence éventuelle, l'absence éventuelle de signal d'apprentissage.",
+        "Section 3 : chaque point NV01 à NV22 ci-dessous, puis les décisions prises pendant la nuit (ND01, ND02, ...), chacun avec justification et mesures."
+      ],
+      "livrables": [
+        "docs/rapport_nuit.md"
+      ],
+      "verif": "uv run python scripts/check_plan.py --rapport && uv run pytest -q",
+      "bloquable": false,
+      "passes": false,
+      "raison": ""
+    }
+  ],
+  "rapport_sections": [
+    "## 1. Alertes",
+    "## 2. Plage de n retenue (à valider par Fares)",
+    "## 3. Points non validés appliqués ou choisis",
+    "## 4. Valeurs mesurées",
+    "## 5. Évaluation",
+    "## 6. Ce qui reste à faire"
+  ],
+  "points_non_valides": [
+    {
+      "id": "NV01",
+      "ref": "F2",
+      "point": "Err normalisé par n (interprétation de « normaliser par le nombre de plaques »)"
+    },
+    {
+      "id": "NV02",
+      "ref": "F4",
+      "point": "Pas de loi autorégressive cette nuit"
+    },
+    {
+      "id": "NV03",
+      "ref": "§3.1",
+      "point": "Exposant 3/2 gardé toute la nuit, mesuré sans modifier la récompense"
+    },
+    {
+      "id": "NV04",
+      "ref": "§3.1",
+      "point": "Nœud d'interface compté dans chaque pièce qui le contient"
+    },
+    {
+      "id": "NV05",
+      "ref": "§3.1",
+      "point": "Seuil non normalisé par n"
+    },
+    {
+      "id": "NV06",
+      "ref": "§3.1",
+      "point": "delta = 5 K, tau = 2 K"
+    },
+    {
+      "id": "NV07",
+      "ref": "§3.2",
+      "point": "alpha = 1, gamma = 2, beta = 0,1 au départ"
+    },
+    {
+      "id": "NV08",
+      "ref": "§3.3",
+      "point": "Protocole de calibration de beta"
+    },
+    {
+      "id": "NV09",
+      "ref": "§4.1",
+      "point": "Contenu de x_i"
+    },
+    {
+      "id": "NV10",
+      "ref": "§4.2",
+      "point": "PPO bandit : avantage r - b(s), ratio sur l'action jointe"
+    },
+    {
+      "id": "NV11",
+      "ref": "§4.3",
+      "point": "Ligne de base leave-one-out avec G = 8, normalisation sur le lot"
+    },
+    {
+      "id": "NV12",
+      "ref": "§4.4",
+      "point": "Hyperparamètres et leurs ajustements"
+    },
+    {
+      "id": "NV13",
+      "ref": "§5.2",
+      "point": "Budget, jeu fixe ou au fil, répartition sur les cœurs"
+    },
+    {
+      "id": "NV14",
+      "ref": "§5.3",
+      "point": "Plage de n"
+    },
+    {
+      "id": "NV15",
+      "ref": "§5.4",
+      "point": "Architecture : K, dimensions, MLP"
+    },
+    {
+      "id": "NV16",
+      "ref": "§5.5",
+      "point": "Implémentation (PyTorch, A dense, blocs diagonaux)"
+    },
+    {
+      "id": "NV17",
+      "ref": "§5.6",
+      "point": "Mise à l'échelle de X et de A"
+    },
+    {
+      "id": "NV18",
+      "ref": "§6",
+      "point": "Déroulé de la nuit"
+    },
+    {
+      "id": "NV19",
+      "ref": "§7",
+      "point": "Protocole d'évaluation, dont les bases du pilote mises hors périmètre"
+    },
+    {
+      "id": "NV20",
+      "ref": "§8",
+      "point": "Livrables"
+    },
+    {
+      "id": "NV21",
+      "ref": "§0",
+      "point": "Règles générales : cas non couvert -> option la plus simple ; le code fait foi"
+    },
+    {
+      "id": "NV22",
+      "ref": "PLAN.json",
+      "point": "Plan vérifiable ajouté par Claude : interfaces imposées, tests d'acceptation (dont M_i^g = max nodal sur le maillage de l'action, signal d'apprentissage, bandit synthétique), budget de 7 h, mode fin de nuit, hook Stop"
+    }
+  ],
+  "fichiers_figes": [
+    "docs/recompense.md",
+    "docs/reglage_generateur.md",
+    "docs/caracteristiques_assemblage.md"
+  ]
+}

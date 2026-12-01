@@ -56,4 +56,6 @@ def test_energy_balance(seed):
     bal = heat_balance(asm, problem, T)
     assert bal["injected"] > 0
     assert bal["faces"] + bal["edges"] == pytest.approx(bal["injected"], rel=1e-9)
-    assert T.min() >= asm.T_inf - 1e-9  # principe du maximum : rien n'est plus froid que l'air
+    # Principe du maximum : rien n'est plus froid que l'air. En P1, le terme 2h·T·v
+    # autorise un léger dépassement discret sur maillage grossier, d'où la tolérance relative.
+    assert T.min() >= asm.T_inf - 1e-2 * (T.max() - asm.T_inf)

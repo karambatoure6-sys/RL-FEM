@@ -23,7 +23,7 @@ Forme faible : trouver T dans H¹ tel que, pour toute fonction test v,
 Aucune condition de Dirichlet n'est nécessaire : h > 0 rend le problème coercif.
 
 Unités : le générateur travaille dans le carré [0, 100], et les épaisseurs sont
-dans E_RANGE = (1, 5). On interprète les deux en millimètres (LENGTH_UNIT),
+de l'ordre de 1 à 5. On interprète les deux en millimètres (LENGTH_UNIT),
 puis on convertit en mètres pour que k, h et q restent en unités SI.
 """
 
@@ -34,10 +34,8 @@ from scipy.sparse import csr_matrix
 from skfem import Basis, BilinearForm, ElementTriP0, ElementTriP1, FacetBasis, LinearForm, MeshTri
 from skfem.helpers import dot, grad
 
-from assembly import Assembly
+from assembly import LENGTH_UNIT, Assembly
 from mesh import Mesh
-
-LENGTH_UNIT = 1e-3  # 1 unité du générateur = 1 mm (coordonnées et épaisseurs)
 
 
 @dataclass
@@ -137,7 +135,7 @@ def plot_temperature(assembly: Assembly, mesh: Mesh, T: np.ndarray, ax=None, rel
                      show_mesh: bool = False, vmax: float | None = None):
     """Trace le champ de température sur l'assemblage.
 
-    relative  : si vrai, affiche T - T_inf (l'élévation de température) ; sinon T.
+    relative  : si vrai, affiche T - T_inf (l'échauffement) ; sinon T. Tout est en °C.
     show_mesh : superpose les arêtes du maillage.
     vmax      : borne haute de l'échelle de couleurs (pour comparer deux tracés à la même échelle).
     Les contours des plaques sont en blanc ; la plaque source est marquée "(S)" et
@@ -160,44 +158,13 @@ def plot_temperature(assembly: Assembly, mesh: Mesh, T: np.ndarray, ax=None, rel
         hot = T_max > assembly.T_crit
         ax.add_patch(Rectangle((p.x, p.y), p.width, p.height, fill=False,
                                edgecolor="red" if hot else "white", linewidth=2.0 if hot else 0.8))
-        label = f"{i}" + (" (S)" if p.q > 0 else "") + f"\nmax {T_max:.1f}"
+        label = f"{i}" + (" (S)" if p.q > 0 else "") + f"\nmax {T_max:.1f} °C"
         ax.text(p.x + p.width / 2, p.y + p.height / 2, label, ha="center", va="center", fontsize=7,
                 color="white", bbox=dict(facecolor="black", alpha=0.4, linewidth=0, pad=1))
 
-    ax.figure.colorbar(tpc, ax=ax, label="T - T_inf [K]" if relative else "T")
+    ax.figure.colorbar(tpc, ax=ax, label=f"échauffement T - T_inf [°C]  (T_inf = {assembly.T_inf:.1f} °C)" if relative else "T [°C]")
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.set_aspect("equal")
     return ax
 
-
-if __name__ == "__main__":
-    # Exemple : un même assemblage maillé tout fin puis avec des niveaux mélangés,
-    # tracés à la même échelle de couleurs pour comparer.
-    import matplotlib.pyplot as plt
-    from skfem import solve
-
-    from generator import generate_assembly
-    from mesh import COARSE, FINE, ONE_NODE, build_mesh
-
-    assembly = generate_assembly((4, 6), seed=0)
-    n = len(assembly.plates)
-    levels = np.random.default_rng(1).choice([FINE, COARSE, ONE_NODE], size=n).tolist()
-
-    results = []
-    for name, lv in [("tout fin", None), ("niveaux mélangés", levels)]:
-        mesh = build_mesh(assembly, lv)
-        problem = assemble_heat(assembly, mesh)
-        T = solve(problem.A, problem.b)
-        bal = heat_balance(assembly, problem, T)
-        print(f"{name:18s}: {len(mesh.nodes):5d} nœuds, max(T) - T_inf = {T.max() - assembly.T_inf:.4f} K, "
-              f"bilan injecté / perdu = {bal['injected']:.4g} / {bal['faces'] + bal['edges']:.4g} W")
-        results.append((name, mesh, T))
-
-    vmax = max(T.max() for _, _, T in results) - assembly.T_inf
-    fig, axes = plt.subplots(1, 2, figsize=(14, 6))
-    for ax, (name, mesh, T) in zip(axes, results):
-        plot_temperature(assembly, mesh, T, ax=ax, show_mesh=True, vmax=vmax)
-        ax.set_title(f"{name} : {len(mesh.nodes)} nœuds")
-    plt.tight_layout()
-    plt.show()

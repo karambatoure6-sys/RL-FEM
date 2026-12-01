@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest *)",
+      "Bash(uv run python scripts/*)",
+      "Bash(uv run python src/*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(sleep *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git checkout main*)",
+      "Bash(git switch main*)",
+      "Bash(git merge *)",
+      "Bash(git reset --hard *)",
+      "Edit(/docs/recompense.md)",
+      "Edit(/docs/reglage_generateur.md)",
+      "Edit(/docs/caracteristiques_assemblage.md)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop_check.sh",
+            "timeout": 1800
+          }
+        ]
+      }
+    ]
+  }
+}
