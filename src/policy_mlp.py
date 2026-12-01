@@ -53,13 +53,17 @@ def neighborhood_features(assembly: Assembly, A: np.ndarray) -> np.ndarray:
     return np.column_stack([touche, distance, contact, log_ke_voisins])
 
 
-def build_features(assembly: Assembly) -> tuple[np.ndarray, np.ndarray]:
+def build_features(assembly: Assembly, voisinage: bool = True) -> tuple[np.ndarray, np.ndarray]:
     """(A, X) : adjacence (n, n) et caractéristiques brutes (n, len(ALL_FEATURES)).
 
+    voisinage : si faux, X ne contient que les caractéristiques de graph.build_graph (FEATURES),
+                sans les 4 de VOISINAGE. Sert au test « le voisinage sert-il à quelque chose ? ».
     A n'est pas utilisée par le réseau ; on la renvoie pour garder la même interface que
     graph.build_graph, ce qui permet de réutiliser l'entraînement PPO de src/train.py.
     """
     A, X = build_graph(assembly)
+    if not voisinage:
+        return A, X
     return A, np.hstack([X, neighborhood_features(assembly, A)])
 
 
@@ -68,10 +72,12 @@ class MLPPolicy(nn.Module):
 
     La standardisation des entrées (moyenne, écart-type) est fixée sur le jeu d'entraînement
     (set_normalization) et enregistrée avec les poids : la politique prend les X bruts.
+    voisinage : vrai si le réseau attend les caractéristiques de VOISINAGE (voir build_features).
     """
 
-    def __init__(self, in_dim: int, hidden: int = 64):
+    def __init__(self, in_dim: int, hidden: int = 64, voisinage: bool = True):
         super().__init__()
+        self.voisinage = voisinage
         self.register_buffer("x_mean", torch.zeros(in_dim))
         self.register_buffer("x_std", torch.ones(in_dim))
         self.net = nn.Sequential(
@@ -103,7 +109,7 @@ class MLPPolicy(nn.Module):
 
 def choose_levels(policy: MLPPolicy, assembly: Assembly) -> list[int]:
     """Choix déterministe : pour chaque plaque, le niveau le plus probable (0 = fin, 1 = grossier, 2 = un nœud)."""
-    A, X = build_features(assembly)
+    A, X = build_features(assembly, policy.voisinage)
     with torch.no_grad():
         P = policy(torch.tensor(A, dtype=torch.float32), torch.tensor(X, dtype=torch.float32))
     return P.argmax(0).tolist()
@@ -112,6 +118,6 @@ def choose_levels(policy: MLPPolicy, assembly: Assembly) -> list[int]:
 def load_mlp(path: Path) -> MLPPolicy:
     """Recharge une politique enregistrée par src/train_mlp.py."""
     m = torch.load(path, weights_only=False)
-    policy = MLPPolicy(m["in_dim"], m["hidden"])
+    policy = MLPPolicy(m["in_dim"], m["hidden"], m.get("voisinage", True))
     policy.load_state_dict(m["state_dict"])
     return policy.eval()

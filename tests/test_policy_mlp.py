@@ -9,6 +9,7 @@ import numpy as np
 import torch
 
 from generator import generate_assembly
+from graph import FEATURES
 from policy_mlp import ALL_FEATURES, VOISINAGE, MLPPolicy, build_features
 
 
@@ -27,6 +28,15 @@ def test_caracteristiques_de_voisinage():
     # toucher la source, c'est être à un contact d'elle, avec un contact de longueur > 0
     np.testing.assert_array_equal(v["touche_source"] == 1, v["distance_source"] == 1)
     np.testing.assert_array_equal(v["touche_source"] == 1, v["contact_source_cm"] > 0)
+
+
+def test_sans_voisinage():
+    """Sans voisinage, X se réduit aux caractéristiques de graph.build_graph, dans le même ordre."""
+    asm = generate_assembly((3, 6), seed=2)
+    _, X = build_features(asm)
+    _, X_court = build_features(asm, voisinage=False)
+    assert X_court.shape == (len(asm.plates), len(FEATURES))
+    np.testing.assert_array_equal(X_court, X[:, :len(FEATURES)])
 
 
 def test_la_numerotation_des_plaques_ne_compte_pas():
