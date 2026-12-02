@@ -1,0 +1,28 @@
+graine_1 : 2000 assemblages d'entraînement, 29 caractéristiques par plaque, 5 niveaux, 6405 paramètres
+repères, tout au même niveau : niveau 0 -1.000 | niveau 1 -0.192 | niveau 2 -0.171 | niveau 3 -0.358 | niveau 4 -1.213
+it    1 | r lot -0.536 | r déterministe -0.178 | niveaux 0.19/0.21/0.20/0.19/0.22 | entropie 1.609 | 3.3 s/it | 0.2 min
+it   25 | r lot -0.216 | r déterministe -0.147 | niveaux 0.02/0.35/0.40/0.20/0.03 | entropie 1.215 | 2.1 s/it | 1.3 min
+it   50 | r lot -0.145 | r déterministe -0.127 | niveaux 0.00/0.33/0.49/0.16/0.01 | entropie 0.893 | 2.4 s/it | 2.2 min
+it   75 | r lot -0.156 | r déterministe -0.124 | niveaux 0.00/0.33/0.43/0.21/0.02 | entropie 0.792 | 2.0 s/it | 3.2 min
+it  100 | r lot -0.120 | r déterministe -0.124 | niveaux 0.00/0.31/0.44/0.24/0.01 | entropie 0.703 | 2.1 s/it | 4.0 min
+it  125 | r lot -0.120 | r déterministe -0.122 | niveaux 0.00/0.28/0.40/0.31/0.01 | entropie 0.592 | 1.9 s/it | 4.8 min
+it  150 | r lot -0.119 | r déterministe -0.121 | niveaux 0.00/0.34/0.43/0.22/0.01 | entropie 0.568 | 2.1 s/it | 5.7 min
+it  175 | r lot -0.123 | r déterministe -0.121 | niveaux 0.00/0.31/0.42/0.26/0.01 | entropie 0.561 | 1.8 s/it | 6.5 min
+it  200 | r lot -0.135 | r déterministe -0.121 | niveaux 0.00/0.27/0.41/0.30/0.01 | entropie 0.535 | 1.8 s/it | 7.3 min
+it  225 | r lot -0.120 | r déterministe -0.124 | niveaux 0.00/0.26/0.49/0.24/0.00 | entropie 0.525 | 1.8 s/it | 8.0 min
+it  250 | r lot -0.113 | r déterministe -0.120 | niveaux 0.00/0.29/0.42/0.28/0.01 | entropie 0.540 | 1.7 s/it | 8.7 min
+it  275 | r lot -0.131 | r déterministe -0.120 | niveaux 0.00/0.30/0.42/0.26/0.02 | entropie 0.580 | 1.8 s/it | 9.4 min
+it  300 | r lot -0.112 | r déterministe -0.120 | niveaux 0.00/0.25/0.40/0.32/0.03 | entropie 0.566 | 1.6 s/it | 10.1 min
+it  325 | r lot -0.129 | r déterministe -0.119 | niveaux 0.00/0.29/0.46/0.24/0.01 | entropie 0.526 | 1.7 s/it | 11.2 min
+it  350 | r lot -0.131 | r déterministe -0.120 | niveaux 0.00/0.30/0.43/0.22/0.05 | entropie 0.572 | 1.8 s/it | 11.9 min
+it  375 | r lot -0.124 | r déterministe -0.120 | niveaux 0.00/0.25/0.44/0.28/0.03 | entropie 0.564 | 1.7 s/it | 12.6 min
+it  400 | r lot -0.120 | r déterministe -0.121 | niveaux 0.00/0.29/0.41/0.27/0.03 | entropie 0.541 | 1.6 s/it | 13.3 min
+it  425 | r lot -0.129 | r déterministe -0.120 | niveaux 0.00/0.27/0.45/0.25/0.04 | entropie 0.582 | 1.5 s/it | 14.0 min
+it  450 | r lot -0.108 | r déterministe -0.121 | niveaux 0.00/0.24/0.46/0.26/0.04 | entropie 0.533 | 1.3 s/it | 14.5 min
+it  475 | r lot -0.124 | r déterministe -0.121 | niveaux 0.00/0.28/0.43/0.23/0.06 | entropie 0.542 | 1.4 s/it | 15.1 min
+it  500 | r lot -0.109 | r déterministe -0.121 | niveaux 0.00/0.28/0.39/0.25/0.07 | entropie 0.513 | 1.5 s/it | 16.1 min
+it  525 | r lot -0.119 | r déterministe -0.121 | niveaux 0.00/0.29/0.40/0.27/0.04 | entropie 0.509 | 1.3 s/it | 16.6 min
+it  550 | r lot -0.114 | r déterministe -0.119 | niveaux 0.00/0.27/0.39/0.29/0.05 | entropie 0.502 | 1.2 s/it | 17.1 min
+it  575 | r lot -0.116 | r déterministe -0.120 | niveaux 0.00/0.28/0.37/0.30/0.05 | entropie 0.514 | 1.3 s/it | 17.6 min
+it  600 | r lot -0.121 | r déterministe -0.120 | niveaux 0.00/0.22/0.46/0.27/0.05 | entropie 0.487 | 1.1 s/it | 18.1 min
+Modèle écrit dans C:\Users\karam\work\RL-FEM\results\v3\mlp\graine_1\model.pt

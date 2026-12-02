@@ -1,0 +1,14 @@
+50 assemblages de 13 à 15 plaques (jamais vus à l'entraînement)
+  mlp (graine_0)                     r moyen  -0.1259 | dépassements manqués 3.6% | mieux que tout 4 mm sur 48, moins bien sur 2
+  mlp (graine_1)                     r moyen  -0.1224 | dépassements manqués 3.6% | mieux que tout 4 mm sur 48, moins bien sur 2
+  mlp (sans_voisinage_graine_0)      r moyen  -0.1287 | dépassements manqués 3.6% | mieux que tout 4 mm sur 46, moins bien sur 4
+  tout 1 mm                          r moyen  -1.0000 | dépassements manqués 0.0%
+  tout 2 mm                          r moyen  -0.1928 | dépassements manqués 3.6%
+  tout 4 mm                          r moyen  -0.1690 | dépassements manqués 5.4%
+  tout 8 mm                          r moyen  -0.3438 | dépassements manqués 8.9%
+  tout un nœud                       r moyen  -1.1498 | dépassements manqués 17.9%
+  heuristique                        r moyen  -0.1887 | dépassements manqués 5.4%
+  H1 (1, 2, 2)                       r moyen  -0.1543 | dépassements manqués 5.4%
+  H2 (15.0, 1311.5472172019058, 1, 2) r moyen  -0.1454 | dépassements manqués 5.4%
+  aleatoire                          r moyen  -0.5006 | dépassements manqués 8.0%
+Résultats écrits dans C:\Users\karam\work\RL-FEM\results\v3\mlp\generalisation.csv
