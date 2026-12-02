@@ -1,0 +1,47 @@
+{
+  "iterations": 6000,
+  "minutes": 241.5904296795527,
+  "arret": "fin",
+  "relances": 2,
+  "changements": [
+    {
+      "relance": 1,
+      "raison": "pas d'apprentissage",
+      "apres_iterations": 1500,
+      "minutes": 43.89206380049388,
+      "avant": {
+        "lr": 0.0003,
+        "entropie": 0.1365
+      },
+      "apres": {
+        "lr": 0.001
+      }
+    },
+    {
+      "relance": 2,
+      "raison": "pas d'apprentissage",
+      "apres_iterations": 1500,
+      "minutes": 84.14693816502889,
+      "avant": {
+        "lr": 0.001,
+        "entropie": 0.1365
+      },
+      "apres": {
+        "lr": 0.001
+      }
+    }
+  ],
+  "r_politique_suivi": -0.3615181156848677,
+  "r_aleatoire_suivi": -0.8405106562894656,
+  "r_meilleur_uniforme_suivi": -0.26362066921115096,
+  "meilleur_que_aleatoire": true,
+  "meilleur_que_uniforme": false,
+  "entropie_fin": 1.0414037704467773,
+  "n_suivi": 50,
+  "tirages_aleatoires_par_assemblage": 16,
+  "G": 8,
+  "lr": 0.001,
+  "entropie": 0.1365,
+  "graine": 0,
+  "sans_graphe": false
+}

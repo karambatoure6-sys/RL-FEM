@@ -95,9 +95,9 @@
   },
   "budget": {
     "iterations": 6000,
-    "minutes_entrainement": 240,
+    "minutes_entrainement": 100000,
     "tranche_minutes": 60,
-    "processus": 10,
+    "processus": 12,
     "_processus": "7 dans la mesure de T4 ; 10 pour les calculs (ND02) : 35,3 résolutions/s contre 29,6"
   },
   "dossier_resultats": "results/v3",

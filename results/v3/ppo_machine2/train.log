@@ -1,0 +1,151 @@
+meilleur uniforme (niveau 1) sur le suivi : r = -0.2636 ; niveaux surveillés [1, 2, 3, 4]
+it     1 | r -0.6289 | r_det(50) -0.6952 (unif -0.2636) | tps 0.1775 err 0.0120 seuil 0.0111 | H 1.609 | niveaux 0.20/0.20/0.21/0.19/0.20 | nouvelles 128 | 2.9 s | 2.1 min
+it   100 | r -0.3859 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0620 err 0.0041 seuil 0.0094 | H 1.157 | niveaux 0.03/0.31/0.44/0.19/0.03 | nouvelles 128 | 1.8 s | 5.1 min
+it   200 | r -0.3569 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0516 err 0.0048 seuil 0.0086 | H 1.081 | niveaux 0.01/0.32/0.47/0.19/0.01 | nouvelles 128 | 1.7 s | 8.0 min
+it   300 | r -0.2715 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0513 err 0.0039 seuil 0.0060 | H 1.049 | niveaux 0.01/0.32/0.46/0.19/0.01 | nouvelles 128 | 1.7 s | 10.8 min
+it   400 | r -0.4387 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0522 err 0.0031 seuil 0.0119 | H 1.035 | niveaux 0.01/0.30/0.51/0.18/0.01 | nouvelles 128 | 1.6 s | 13.6 min
+it   500 | r -0.3926 | r_det(50) -0.3605 (unif -0.2636) | tps 0.0595 err 0.0042 seuil 0.0097 | H 1.065 | niveaux 0.00/0.29/0.50/0.20/0.01 | nouvelles 128 | 1.6 s | 16.3 min
+it   600 | r -0.3565 | r_det(50) -0.3565 (unif -0.2636) | tps 0.0548 err 0.0039 seuil 0.0088 | H 1.066 | niveaux 0.00/0.31/0.50/0.18/0.01 | nouvelles 128 | 1.8 s | 19.0 min
+it   700 | r -0.3898 | r_det(50) -0.3551 (unif -0.2636) | tps 0.0530 err 0.0040 seuil 0.0099 | H 1.082 | niveaux 0.01/0.30/0.49/0.19/0.01 | nouvelles 128 | 1.5 s | 21.8 min
+it   800 | r -0.2560 | r_det(50) -0.3303 (unif -0.2636) | tps 0.0610 err 0.0041 seuil 0.0051 | H 1.061 | niveaux 0.01/0.30/0.48/0.20/0.01 | nouvelles 128 | 1.7 s | 24.5 min
+it   900 | r -0.5634 | r_det(50) -0.3257 (unif -0.2636) | tps 0.0704 err 0.0033 seuil 0.0153 | H 1.076 | niveaux 0.01/0.34/0.45/0.19/0.01 | nouvelles 128 | 1.7 s | 27.4 min
+it  1000 | r -0.2591 | r_det(50) -0.3285 (unif -0.2636) | tps 0.0590 err 0.0039 seuil 0.0054 | H 1.002 | niveaux 0.00/0.31/0.50/0.19/0.00 | nouvelles 128 | 1.7 s | 30.1 min
+it  1100 | r -0.1750 | r_det(50) -0.3558 (unif -0.2636) | tps 0.0559 err 0.0032 seuil 0.0029 | H 0.986 | niveaux 0.00/0.29/0.51/0.19/0.00 | nouvelles 128 | 1.7 s | 32.8 min
+it  1200 | r -0.1918 | r_det(50) -0.3390 (unif -0.2636) | tps 0.0656 err 0.0034 seuil 0.0031 | H 1.101 | niveaux 0.01/0.30/0.49/0.20/0.01 | nouvelles 128 | 1.8 s | 35.6 min
+it  1300 | r -0.2362 | r_det(50) -0.3603 (unif -0.2636) | tps 0.0508 err 0.0039 seuil 0.0049 | H 1.113 | niveaux 0.01/0.31/0.46/0.21/0.01 | nouvelles 128 | 1.9 s | 38.4 min
+it  1400 | r -0.2799 | r_det(50) -0.3456 (unif -0.2636) | tps 0.0608 err 0.0044 seuil 0.0058 | H 1.130 | niveaux 0.00/0.32/0.47/0.18/0.01 | nouvelles 128 | 1.6 s | 41.3 min
+it  1500 | r -0.1768 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0529 err 0.0041 seuil 0.0028 | H 1.048 | niveaux 0.00/0.31/0.48/0.20/0.01 | nouvelles 128 | 1.7 s | 43.9 min
+RELANCE 1 : pas d'apprentissage -> {'lr': 0.001}
+it     1 | r -0.8610 | r_det(50) -0.2636 (unif -0.2636) | tps 0.1681 err 0.0119 seuil 0.0191 | H 1.609 | niveaux 0.20/0.21/0.21/0.20/0.18 | nouvelles 128 | 2.4 s | 43.9 min
+it   100 | r -0.4374 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0531 err 0.0045 seuil 0.0113 | H 1.222 | niveaux 0.03/0.32/0.42/0.20/0.04 | nouvelles 128 | 1.6 s | 46.7 min
+it   200 | r -0.2232 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0561 err 0.0039 seuil 0.0043 | H 1.122 | niveaux 0.01/0.30/0.46/0.21/0.02 | nouvelles 128 | 1.5 s | 49.3 min
+it   300 | r -0.2999 | r_det(50) -0.3560 (unif -0.2636) | tps 0.0592 err 0.0056 seuil 0.0061 | H 1.264 | niveaux 0.02/0.31/0.42/0.22/0.03 | nouvelles 128 | 1.6 s | 52.0 min
+it   400 | r -0.3153 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0618 err 0.0040 seuil 0.0071 | H 1.130 | niveaux 0.02/0.31/0.41/0.23/0.03 | nouvelles 128 | 1.5 s | 54.7 min
+it   500 | r -0.4488 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0585 err 0.0036 seuil 0.0118 | H 1.190 | niveaux 0.02/0.30/0.45/0.20/0.03 | nouvelles 128 | 1.5 s | 57.3 min
+it   600 | r -0.3891 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0555 err 0.0054 seuil 0.0093 | H 1.180 | niveaux 0.02/0.31/0.44/0.21/0.02 | nouvelles 128 | 1.7 s | 60.0 min
+Tranche finie à l'itération 600 (60.0 min cumulées) : reprendre avec --resume.
+meilleur uniforme (niveau 1) sur le suivi : r = -0.2636 ; niveaux surveillés [1, 2, 3, 4]
+it   700 | r -0.3868 | r_det(50) -0.3799 (unif -0.2636) | tps 0.0591 err 0.0049 seuil 0.0093 | H 1.093 | niveaux 0.01/0.32/0.44/0.20/0.02 | nouvelles 128 | 1.5 s | 63.1 min
+it   800 | r -0.5764 | r_det(50) -0.3081 (unif -0.2636) | tps 0.0573 err 0.0035 seuil 0.0161 | H 1.043 | niveaux 0.01/0.32/0.46/0.20/0.01 | nouvelles 128 | 1.6 s | 65.8 min
+it   900 | r -0.3828 | r_det(50) -0.3574 (unif -0.2636) | tps 0.0515 err 0.0055 seuil 0.0092 | H 1.173 | niveaux 0.00/0.33/0.45/0.20/0.01 | nouvelles 128 | 1.5 s | 68.4 min
+it  1000 | r -0.6157 | r_det(50) -0.3583 (unif -0.2636) | tps 0.0695 err 0.0039 seuil 0.0169 | H 1.101 | niveaux 0.02/0.30/0.43/0.22/0.03 | nouvelles 128 | 1.7 s | 71.1 min
+it  1100 | r -0.3192 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0559 err 0.0046 seuil 0.0072 | H 1.114 | niveaux 0.01/0.32/0.47/0.20/0.01 | nouvelles 128 | 1.7 s | 73.8 min
+it  1200 | r -0.2908 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0563 err 0.0045 seuil 0.0063 | H 1.026 | niveaux 0.00/0.30/0.49/0.20/0.01 | nouvelles 128 | 1.7 s | 76.3 min
+it  1300 | r -0.2584 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0544 err 0.0037 seuil 0.0056 | H 1.084 | niveaux 0.01/0.31/0.45/0.22/0.01 | nouvelles 128 | 1.6 s | 78.9 min
+it  1400 | r -0.4285 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0602 err 0.0042 seuil 0.0109 | H 1.088 | niveaux 0.01/0.30/0.47/0.20/0.01 | nouvelles 128 | 1.7 s | 81.5 min
+it  1500 | r -0.4050 | r_det(50) -0.3172 (unif -0.2636) | tps 0.0620 err 0.0041 seuil 0.0101 | H 1.098 | niveaux 0.01/0.31/0.47/0.20/0.01 | nouvelles 128 | 1.5 s | 84.1 min
+RELANCE 2 : pas d'apprentissage -> {'lr': 0.001}
+it     1 | r -0.8656 | r_det(50) -0.3620 (unif -0.2636) | tps 0.1622 err 0.0135 seuil 0.0190 | H 1.608 | niveaux 0.19/0.21/0.19/0.21/0.20 | nouvelles 128 | 2.6 s | 84.2 min
+it   100 | r -0.4827 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0631 err 0.0038 seuil 0.0127 | H 1.157 | niveaux 0.04/0.30/0.40/0.21/0.04 | nouvelles 128 | 1.7 s | 87.1 min
+it   200 | r -0.2816 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0626 err 0.0052 seuil 0.0056 | H 1.260 | niveaux 0.01/0.31/0.47/0.19/0.01 | nouvelles 128 | 1.7 s | 89.7 min
+it   300 | r -0.2272 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0517 err 0.0039 seuil 0.0046 | H 1.074 | niveaux 0.03/0.30/0.42/0.23/0.03 | nouvelles 128 | 1.5 s | 92.4 min
+it   400 | r -0.4005 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0644 err 0.0039 seuil 0.0099 | H 1.131 | niveaux 0.02/0.30/0.45/0.21/0.02 | nouvelles 128 | 1.5 s | 95.1 min
+it   500 | r -0.3764 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0594 err 0.0038 seuil 0.0093 | H 1.133 | niveaux 0.01/0.33/0.43/0.20/0.02 | nouvelles 128 | 1.5 s | 97.8 min
+it   600 | r -0.2927 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0555 err 0.0043 seuil 0.0065 | H 1.178 | niveaux 0.01/0.31/0.47/0.20/0.02 | nouvelles 128 | 1.5 s | 100.5 min
+it   700 | r -0.5589 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0595 err 0.0039 seuil 0.0153 | H 1.162 | niveaux 0.01/0.30/0.46/0.21/0.02 | nouvelles 128 | 1.6 s | 103.1 min
+it   800 | r -0.4806 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0653 err 0.0036 seuil 0.0126 | H 1.120 | niveaux 0.01/0.33/0.44/0.21/0.02 | nouvelles 128 | 1.8 s | 105.7 min
+it   900 | r -0.3181 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0565 err 0.0046 seuil 0.0072 | H 1.072 | niveaux 0.01/0.31/0.47/0.19/0.02 | nouvelles 128 | 1.5 s | 108.4 min
+it  1000 | r -0.3191 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0589 err 0.0042 seuil 0.0073 | H 1.118 | niveaux 0.01/0.32/0.46/0.20/0.02 | nouvelles 128 | 1.6 s | 111.0 min
+it  1100 | r -0.5400 | r_det(50) -0.3604 (unif -0.2636) | tps 0.0505 err 0.0042 seuil 0.0149 | H 1.053 | niveaux 0.00/0.31/0.47/0.20/0.02 | nouvelles 128 | 1.4 s | 113.5 min
+it  1200 | r -0.2088 | r_det(50) -0.3035 (unif -0.2636) | tps 0.0648 err 0.0044 seuil 0.0033 | H 1.132 | niveaux 0.01/0.30/0.47/0.21/0.01 | nouvelles 128 | 1.7 s | 116.1 min
+it  1300 | r -0.2506 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0579 err 0.0039 seuil 0.0051 | H 1.121 | niveaux 0.01/0.33/0.45/0.20/0.01 | nouvelles 128 | 1.6 s | 118.7 min
+Tranche finie à l'itération 1351 (120.0 min cumulées) : reprendre avec --resume.
+meilleur uniforme (niveau 1) sur le suivi : r = -0.2636 ; niveaux surveillés [1, 2, 3, 4]
+it  1400 | r -0.4252 | r_det(50) -0.3012 (unif -0.2636) | tps 0.0693 err 0.0056 seuil 0.0100 | H 1.232 | niveaux 0.01/0.30/0.45/0.21/0.02 | nouvelles 128 | 1.6 s | 121.8 min
+it  1500 | r -0.2240 | r_det(50) -0.3604 (unif -0.2636) | tps 0.0551 err 0.0032 seuil 0.0046 | H 1.110 | niveaux 0.01/0.32/0.47/0.19/0.02 | nouvelles 128 | 1.6 s | 124.5 min
+it  1600 | r -0.2042 | r_det(50) -0.3603 (unif -0.2636) | tps 0.0623 err 0.0039 seuil 0.0034 | H 1.136 | niveaux 0.01/0.31/0.46/0.21/0.01 | nouvelles 128 | 1.7 s | 127.1 min
+it  1700 | r -0.2711 | r_det(50) -0.3259 (unif -0.2636) | tps 0.0561 err 0.0040 seuil 0.0058 | H 1.048 | niveaux 0.01/0.31/0.48/0.20/0.01 | nouvelles 128 | 1.5 s | 129.7 min
+it  1800 | r -0.2486 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0560 err 0.0033 seuil 0.0053 | H 1.064 | niveaux 0.01/0.30/0.49/0.20/0.01 | nouvelles 128 | 1.7 s | 132.3 min
+it  1900 | r -0.5386 | r_det(50) -0.3612 (unif -0.2636) | tps 0.0504 err 0.0035 seuil 0.0151 | H 1.027 | niveaux 0.00/0.29/0.49/0.20/0.01 | nouvelles 128 | 1.5 s | 134.8 min
+it  2000 | r -0.4044 | r_det(50) -0.3519 (unif -0.2636) | tps 0.0638 err 0.0049 seuil 0.0097 | H 1.167 | niveaux 0.01/0.29/0.48/0.21/0.01 | nouvelles 128 | 1.6 s | 137.4 min
+it  2100 | r -0.2551 | r_det(50) -0.3510 (unif -0.2636) | tps 0.0639 err 0.0049 seuil 0.0047 | H 1.170 | niveaux 0.01/0.30/0.47/0.20/0.01 | nouvelles 128 | 1.9 s | 140.0 min
+it  2200 | r -0.3105 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0591 err 0.0038 seuil 0.0071 | H 1.053 | niveaux 0.01/0.32/0.48/0.19/0.01 | nouvelles 128 | 1.6 s | 142.6 min
+it  2300 | r -0.4666 | r_det(50) -0.3454 (unif -0.2636) | tps 0.0543 err 0.0039 seuil 0.0125 | H 1.151 | niveaux 0.01/0.30/0.48/0.20/0.01 | nouvelles 128 | 1.6 s | 145.2 min
+it  2400 | r -0.3993 | r_det(50) -0.3557 (unif -0.2636) | tps 0.0566 err 0.0041 seuil 0.0101 | H 0.969 | niveaux 0.01/0.31/0.46/0.21/0.01 | nouvelles 128 | 1.5 s | 147.8 min
+it  2500 | r -0.4263 | r_det(50) -0.3462 (unif -0.2636) | tps 0.0545 err 0.0049 seuil 0.0108 | H 1.057 | niveaux 0.01/0.29/0.50/0.19/0.01 | nouvelles 128 | 1.5 s | 150.3 min
+it  2600 | r -0.5574 | r_det(50) -0.3598 (unif -0.2636) | tps 0.0492 err 0.0036 seuil 0.0157 | H 1.048 | niveaux 0.01/0.29/0.51/0.18/0.01 | nouvelles 128 | 1.4 s | 152.9 min
+it  2700 | r -0.3427 | r_det(50) -0.3353 (unif -0.2636) | tps 0.0549 err 0.0039 seuil 0.0083 | H 1.060 | niveaux 0.00/0.30/0.50/0.19/0.01 | nouvelles 128 | 1.5 s | 155.4 min
+it  2800 | r -0.5411 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0556 err 0.0034 seuil 0.0150 | H 1.039 | niveaux 0.00/0.30/0.49/0.20/0.01 | nouvelles 128 | 1.5 s | 158.0 min
+it  2900 | r -0.3216 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0612 err 0.0036 seuil 0.0075 | H 1.091 | niveaux 0.00/0.30/0.49/0.20/0.01 | nouvelles 128 | 1.6 s | 160.5 min
+it  3000 | r -0.2186 | r_det(50) -0.3583 (unif -0.2636) | tps 0.0526 err 0.0038 seuil 0.0043 | H 1.008 | niveaux 0.00/0.31/0.49/0.19/0.01 | nouvelles 128 | 1.4 s | 163.1 min
+it  3100 | r -0.3472 | r_det(50) -0.3170 (unif -0.2636) | tps 0.0593 err 0.0039 seuil 0.0083 | H 1.071 | niveaux 0.00/0.32/0.48/0.19/0.01 | nouvelles 128 | 1.6 s | 165.7 min
+it  3200 | r -0.3246 | r_det(50) -0.3236 (unif -0.2636) | tps 0.0604 err 0.0034 seuil 0.0077 | H 1.070 | niveaux 0.01/0.31/0.49/0.19/0.01 | nouvelles 128 | 1.6 s | 168.3 min
+it  3300 | r -0.3676 | r_det(50) -0.3617 (unif -0.2636) | tps 0.0469 err 0.0044 seuil 0.0092 | H 1.074 | niveaux 0.01/0.30/0.49/0.19/0.01 | nouvelles 128 | 1.4 s | 170.8 min
+it  3400 | r -0.2908 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0536 err 0.0038 seuil 0.0066 | H 1.008 | niveaux 0.01/0.31/0.48/0.19/0.01 | nouvelles 127 | 1.6 s | 173.4 min
+it  3500 | r -0.3659 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0599 err 0.0043 seuil 0.0088 | H 1.105 | niveaux 0.00/0.30/0.49/0.19/0.01 | nouvelles 127 | 1.8 s | 176.0 min
+it  3600 | r -0.2860 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0546 err 0.0035 seuil 0.0066 | H 1.006 | niveaux 0.00/0.30/0.50/0.20/0.01 | nouvelles 128 | 1.5 s | 178.7 min
+Tranche finie à l'itération 3652 (180.0 min cumulées) : reprendre avec --resume.
+meilleur uniforme (niveau 1) sur le suivi : r = -0.2636 ; niveaux surveillés [1, 2, 3, 4]
+it  3700 | r -0.3356 | r_det(50) -0.3563 (unif -0.2636) | tps 0.0571 err 0.0039 seuil 0.0080 | H 1.121 | niveaux 0.00/0.30/0.51/0.18/0.01 | nouvelles 128 | 1.6 s | 181.7 min
+it  3800 | r -0.4896 | r_det(50) -0.3193 (unif -0.2636) | tps 0.0587 err 0.0036 seuil 0.0132 | H 1.055 | niveaux 0.01/0.32/0.47/0.19/0.01 | nouvelles 128 | 1.7 s | 184.4 min
+it  3900 | r -0.3407 | r_det(50) -0.3487 (unif -0.2636) | tps 0.0525 err 0.0052 seuil 0.0079 | H 1.053 | niveaux 0.00/0.29/0.50/0.20/0.01 | nouvelles 128 | 1.7 s | 186.9 min
+it  4000 | r -0.2928 | r_det(50) -0.3140 (unif -0.2636) | tps 0.0631 err 0.0041 seuil 0.0063 | H 1.150 | niveaux 0.00/0.32/0.48/0.19/0.01 | nouvelles 128 | 1.5 s | 189.5 min
+it  4100 | r -0.4253 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0517 err 0.0035 seuil 0.0113 | H 1.036 | niveaux 0.01/0.30/0.50/0.18/0.01 | nouvelles 128 | 1.4 s | 192.1 min
+it  4200 | r -0.3043 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0513 err 0.0034 seuil 0.0073 | H 1.056 | niveaux 0.00/0.27/0.51/0.21/0.01 | nouvelles 128 | 1.5 s | 194.6 min
+it  4300 | r -0.2295 | r_det(50) -0.3605 (unif -0.2636) | tps 0.0675 err 0.0034 seuil 0.0043 | H 1.019 | niveaux 0.01/0.31/0.48/0.18/0.01 | nouvelles 128 | 1.5 s | 197.2 min
+it  4400 | r -0.4442 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0536 err 0.0036 seuil 0.0118 | H 1.043 | niveaux 0.00/0.30/0.49/0.20/0.01 | nouvelles 128 | 1.6 s | 199.8 min
+it  4500 | r -0.2246 | r_det(50) -0.3342 (unif -0.2636) | tps 0.0530 err 0.0044 seuil 0.0043 | H 1.033 | niveaux 0.00/0.30/0.52/0.18/0.01 | nouvelles 128 | 1.5 s | 202.4 min
+it  4600 | r -0.2413 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0574 err 0.0032 seuil 0.0051 | H 1.032 | niveaux 0.00/0.31/0.49/0.18/0.01 | nouvelles 128 | 1.5 s | 204.9 min
+it  4700 | r -0.4145 | r_det(50) -0.3337 (unif -0.2636) | tps 0.0533 err 0.0040 seuil 0.0107 | H 1.015 | niveaux 0.01/0.30/0.50/0.18/0.01 | nouvelles 128 | 1.6 s | 207.5 min
+it  4800 | r -0.2655 | r_det(50) -0.3332 (unif -0.2636) | tps 0.0658 err 0.0037 seuil 0.0054 | H 1.060 | niveaux 0.01/0.33/0.48/0.17/0.01 | nouvelles 128 | 1.7 s | 210.1 min
+it  4900 | r -0.2432 | r_det(50) -0.3570 (unif -0.2636) | tps 0.0530 err 0.0039 seuil 0.0050 | H 1.019 | niveaux 0.01/0.32/0.48/0.18/0.01 | nouvelles 128 | 1.5 s | 212.7 min
+it  5000 | r -0.3795 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0493 err 0.0039 seuil 0.0097 | H 1.028 | niveaux 0.00/0.30/0.50/0.19/0.01 | nouvelles 128 | 1.4 s | 215.3 min
+it  5100 | r -0.2591 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0584 err 0.0033 seuil 0.0056 | H 1.031 | niveaux 0.01/0.32/0.48/0.18/0.01 | nouvelles 128 | 1.7 s | 217.9 min
+it  5200 | r -0.2629 | r_det(50) -0.3464 (unif -0.2636) | tps 0.0555 err 0.0031 seuil 0.0059 | H 1.010 | niveaux 0.00/0.31/0.50/0.18/0.01 | nouvelles 128 | 1.6 s | 220.5 min
+it  5300 | r -0.1623 | r_det(50) -0.3604 (unif -0.2636) | tps 0.0604 err 0.0034 seuil 0.0023 | H 1.006 | niveaux 0.00/0.31/0.50/0.18/0.01 | nouvelles 127 | 1.5 s | 223.0 min
+it  5400 | r -0.3907 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0618 err 0.0040 seuil 0.0096 | H 1.107 | niveaux 0.00/0.30/0.48/0.19/0.01 | nouvelles 128 | 1.5 s | 225.6 min
+it  5500 | r -0.3785 | r_det(50) -0.3294 (unif -0.2636) | tps 0.0544 err 0.0035 seuil 0.0096 | H 1.066 | niveaux 0.00/0.29/0.52/0.18/0.01 | nouvelles 127 | 1.4 s | 228.1 min
+it  5600 | r -0.5665 | r_det(50) -0.3620 (unif -0.2636) | tps 0.0477 err 0.0043 seuil 0.0159 | H 1.021 | niveaux 0.01/0.30/0.47/0.21/0.02 | nouvelles 128 | 1.4 s | 230.7 min
+it  5700 | r -0.3463 | r_det(50) -0.3441 (unif -0.2636) | tps 0.0544 err 0.0037 seuil 0.0085 | H 1.031 | niveaux 0.01/0.31/0.49/0.19/0.01 | nouvelles 127 | 1.5 s | 233.3 min
+it  5800 | r -0.5687 | r_det(50) -0.3584 (unif -0.2636) | tps 0.0506 err 0.0044 seuil 0.0158 | H 1.093 | niveaux 0.00/0.30/0.50/0.18/0.01 | nouvelles 127 | 1.9 s | 235.9 min
+it  5900 | r -0.3287 | r_det(50) -0.3326 (unif -0.2636) | tps 0.0591 err 0.0032 seuil 0.0079 | H 1.060 | niveaux 0.00/0.29/0.50/0.20/0.01 | nouvelles 127 | 1.7 s | 238.4 min
+Tranche finie à l'itération 5965 (240.0 min cumulées) : reprendre avec --resume.
+meilleur uniforme (niveau 1) sur le suivi : r = -0.2636 ; niveaux surveillés [1, 2, 3, 4]
+it  6000 | r -0.2246 | r_det(50) -0.3615 (unif -0.2636) | tps 0.0590 err 0.0041 seuil 0.0042 | H 1.041 | niveaux 0.00/0.30/0.52/0.17/0.01 | nouvelles 128 | 1.6 s | 241.4 min
+Terminé : {
+  "iterations": 6000,
+  "minutes": 241.5904296795527,
+  "arret": "fin",
+  "relances": 2,
+  "changements": [
+    {
+      "relance": 1,
+      "raison": "pas d'apprentissage",
+      "apres_iterations": 1500,
+      "minutes": 43.89206380049388,
+      "avant": {
+        "lr": 0.0003,
+        "entropie": 0.1365
+      },
+      "apres": {
+        "lr": 0.001
+      }
+    },
+    {
+      "relance": 2,
+      "raison": "pas d'apprentissage",
+      "apres_iterations": 1500,
+      "minutes": 84.14693816502889,
+      "avant": {
+        "lr": 0.001,
+        "entropie": 0.1365
+      },
+      "apres": {
+        "lr": 0.001
+      }
+    }
+  ],
+  "r_politique_suivi": -0.3615181156848677,
+  "r_aleatoire_suivi": -0.8405106562894656,
+  "r_meilleur_uniforme_suivi": -0.26362066921115096,
+  "meilleur_que_aleatoire": true,
+  "meilleur_que_uniforme": false,
+  "entropie_fin": 1.0414037704467773,
+  "n_suivi": 50,
+  "tirages_aleatoires_par_assemblage": 16,
+  "G": 8,
+  "lr": 0.001,
+  "entropie": 0.1365,
+  "graine": 0,
+  "sans_graphe": false
+}
