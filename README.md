@@ -7,6 +7,8 @@ component.**
 Course project for IFT 6162, Université de Montréal / Mila (Fall 2026).
 Fares Haddar · Karamba Touré · Sofiane Moumni
 
+> Copy of the group repository [hadFares/RL-FEM](https://github.com/hadFares/RL-FEM), with its full history.
+
 ## Overview
 
 **Industrial context.** In thermal simulation, the CAD model of an assembly is first *idealized*:
